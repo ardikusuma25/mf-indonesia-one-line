@@ -28,12 +28,15 @@ def build_text():
     return text
 
 
-def main():
-    text = build_text()
+def write_entry(text):
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+def main():
+    write_entry(build_text())
 
 
 if __name__ == "__main__":
