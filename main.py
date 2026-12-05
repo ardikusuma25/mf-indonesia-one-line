@@ -24,7 +24,10 @@ LIMIT = 280
 def build_text():
     text = " ".join(ENTRY.split())
     if len(text) > LIMIT:
-        text = text[:LIMIT].rstrip()
+        cut = text[:LIMIT]
+        if " " in cut:
+            cut = cut[:cut.rfind(" ")]
+        text = cut.rstrip()
     return text
 
 
